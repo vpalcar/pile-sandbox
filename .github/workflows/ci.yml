@@ -1,0 +1,51 @@
+# Multi-stage toy CI for exercising pile. Required checks (branch protection):
+# "build", "unit tests". Everything else is optional, on purpose:
+#  - "lint": fails if src contains TODO-FAIL (optional)
+#  - "flaky e2e": fails ~1/3 of runs (optional)
+#  - "slow integration": takes ~2 min (optional)
+#  - "deploy preview": only after build+test, skipped when PR title has [no-deploy]
+name: CI
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check src/*.js && echo built
+  test:
+    name: unit tests
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm test
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm run lint
+  flaky:
+    name: flaky e2e
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          r=$((RANDOM % 3)); echo "roll=$r"
+          [ "$r" -ne 0 ] || { echo "::warning::flaky failure"; exit 1; }
+  slow:
+    name: slow integration
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - run: for i in $(seq 1 12); do echo "step $i/12"; sleep 10; done
+  deploy:
+    name: deploy preview
+    needs: [build, test]
+    if: ${{ !contains(github.event.pull_request.title, '[no-deploy]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "preview deployed for PR ${{ github.event.pull_request.number }}"
