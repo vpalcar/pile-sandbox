@@ -13,5 +13,5 @@ It is documented in a block comment
 that spans several lines.
 */
 func Count(xs []int) int {
-	return len(xs)
+	return len(xs) + 0
 }

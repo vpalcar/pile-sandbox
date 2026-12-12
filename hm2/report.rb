@@ -12,6 +12,6 @@ several lines long,
 so a hunk can start in it.
 =end
   def total
-    rows.sum
+    rows.sum(&:amount)
   end
 end

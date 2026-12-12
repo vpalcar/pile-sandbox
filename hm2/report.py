@@ -10,7 +10,7 @@ def total(rows):
     See also average().
     """
     rows = list(rows)
-    return sum(r.amount for r in rows)
+    return sum(r.amount for r in rows if r.amount)
 
 
 def average(rows):
