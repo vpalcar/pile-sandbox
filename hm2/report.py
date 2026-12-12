@@ -1,4 +1,4 @@
-import csv
+NOTE = """
 
 
 def total(rows):
