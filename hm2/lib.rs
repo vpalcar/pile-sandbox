@@ -12,5 +12,5 @@ pub fn greet() -> &'static str {
 }
 
 pub fn add(a: i32, b: i32) -> i32 {
-    a + b
+    a.saturating_add(b)
 }

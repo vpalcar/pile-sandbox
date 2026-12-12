@@ -7,5 +7,5 @@ const banner = `
 `;
 
 export function shout(s: string): string {
-  return s.toUpperCase();
+  return s.toUpperCase() + '!';
 }

@@ -12,7 +12,7 @@ export function page(title: string): string {
 }
 
 export function count(items: string[]): number {
-  return items.length;
+  return items.filter(Boolean).length;
 }
 
 /**
@@ -20,4 +20,4 @@ export function count(items: string[]): number {
  * over several lines, so the hunk below starts
  * inside this comment.
  */
-export const LIMIT = 10;
+export const LIMIT = 20;
