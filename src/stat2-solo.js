@@ -1,1 +1,1 @@
-export const solo = 1;
+export const solo = ;
