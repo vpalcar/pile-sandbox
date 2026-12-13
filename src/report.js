@@ -15,7 +15,7 @@ export const REPORT = `
 `;
 
 export function total(rows) {
-  return rows.reduce((sum, r) => sum + r.amount, 0);
+  return rows.reduce((sum, r) => sum + (r.amount ?? 0), 0);
 }
 
 export function average(rows) {
